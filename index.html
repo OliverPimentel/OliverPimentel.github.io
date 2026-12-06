@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver Pimentel</title>
+<meta name="description" content="Oliver Pimentel, Senior Business Intelligence Analyst for retail and finance. Monthly close, store P&L, SQL and Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oliverpimentel.github.io/">
+<meta property="og:title" content="Oliver Pimentel, Senior Business Intelligence Analyst">
+<meta property="og:description" content="Business intelligence for retail finance: monthly close, store P&amp;L and the causes behind the numbers. Power BI, SQL and Python case study.">
+<meta property="og:image" content="https://oliverpimentel.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EOP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a finance report, calm and exact; findings first, numbers carry the weight.
+   IDEA: the page behaves like the monthly close pack the case study is about.
+   PICTURE: the expense bridge, 3.35 points falling to 1.33, drawn as a waterfall; then the real report pages.
+   COLOUR and TYPE: white ground, navy #1F3A5F from the report, steel blue support, one vermilion mark for errors; Libre Franklin.
+   LAYOUT: full-width navy header band, bridge as the first-screen picture, case study, experience, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#16212e,#e7edf4);--soft:light-dark(#536273,#a3b1c2);--navy:#1F3A5F;--band:light-dark(#1F3A5F,#13253c);--steel:light-dark(#3E7CB1,#6ea6d6);--grey:light-dark(#9AA5B1,#5d6b7a);--err:light-dark(#d4452b,#ff7a5c);--line:light-dark(#e1e5ea,#223247);--card:light-dark(#f4f6f8,#142132)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid currentColor}
+.btn.solid{background:#fff;color:var(--navy);border-color:#fff}
+:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px 0}
+.nav b{font-weight:800;font-size:18px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav nav a{text-decoration:none;color:#c9d4e2;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,4vw,56px) 0 clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.01em}
+.role{color:#c9d4e2;font-weight:500;margin:14px 0 18px;font-size:18px}
+.hero p.lead{font-size:18px;max-width:34em;margin:0 0 26px;color:#e7edf4}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{color:#fff}
+.cta .btn.solid{color:#1F3A5F}
+.bridge{background:#fff;color:#16212e;border-radius:12px;padding:22px 22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.bridge h2{font-size:17px;font-weight:600;margin-bottom:4px}
+.bridge .sub{font-size:13.5px;color:#536273;margin:0 0 14px}
+.row{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.row .lab{line-height:1.25}
+.row .track{position:relative;height:22px}
+.row .bar{position:absolute;top:0;bottom:0;border-radius:3px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bar.sys{background:#1F3A5F}.bar.err{background:#d4452b}.bar.real{background:#3E7CB1}.bar.off{background:#9AA5B1}
+.row.total{border-top:1px solid #e1e5ea;margin-top:4px;padding-top:9px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#536273;margin-top:12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:7.2em minmax(0,1fr) 3em;font-size:13px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="nav">
+      <b>OP</b>
+      <nav aria-label="Sections"><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="assets/Oliver_Pimentel_Resume.pdf">Résumé</a></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Oliver Pimentel</h1>
+        <p class="role">Senior Business Intelligence Analyst, retail and finance<br>Campinas, Brazil. Open to remote roles.</p>
+        <p class="lead">13 years in an 8-store grocery network with more than BRL 400 million (about US$ 75 million) in annual revenue. As Planning and Operational Intelligence Manager I run the monthly close, and the work is hands-on: I write the SQL and build the data models and Power BI reports myself.</p>
+        <div class="cta">
+          <a class="btn solid" href="#case">See the case study</a>
+          <a class="btn" href="https://www.linkedin.com/in/oliverpimentel">LinkedIn</a>
+          <a class="btn" href="https://github.com/OliverPimentel">GitHub</a>
+          <a class="btn" href="assets/Oliver_Pimentel_Resume.pdf">Résumé</a>
+        </div>
+      </div>
+      <figure class="bridge" aria-label="Expense gap bridge between two stores">
+        <h2>Why does one store spend 3.35 points more?</h2>
+        <p class="sub">Expense as % of revenue, Cedro minus Quaresmeira. From the case study below (synthetic data).</p>
+        <div id="bridge"></div>
+        <div class="key"><span><i style="background:#1F3A5F"></i>System</span><span><i style="background:#d4452b"></i>Posting error</span><span><i style="background:#3E7CB1"></i>Real cost</span><span><i style="background:#9AA5B1"></i>Official</span></div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<style>
+.case h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;max-width:24em}
+.eyebrow{color:var(--steel);font-weight:600;margin:0 0 10px}
+.case .intro{max-width:44em;color:var(--soft);font-size:17.5px;margin:16px 0 30px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.kpi{background:var(--card);border-radius:10px;padding:18px 18px 16px}
+.kpi strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;color:var(--soft);font-size:14.5px;margin-top:6px;line-height:1.4}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal{position:relative}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.strip img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.strip figcaption{color:var(--soft);font-size:14.5px;margin-top:10px}
+.gnav{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--card);border-radius:10px;margin:0 0 14px}
+.gnav button{min-height:44px;padding:0 16px;border-radius:7px;border:0;background:transparent;color:var(--soft);font:inherit;font-weight:600;cursor:pointer}
+.gnav button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.cols h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.cols p{margin:0;color:var(--soft)}
+.cols code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.links .btn{color:var(--navy)}
+:root[data-theme=dark] .links .btn{color:#e7edf4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .links .btn{color:#e7edf4}}
+</style>
+<section class="band case" id="case">
+  <div class="wrap">
+    <p class="eyebrow">Case study · Power BI, SQL, Python</p>
+    <h2>Monthly close and store P&amp;L for an 8-store grocery network</h2>
+    <p class="intro">The system ledger never matches the official accounting close, and one store looks much more expensive than another of the same size. The report lists every line that does not match, with its cause, and breaks the expense gap between the two stores down point by point. Most of that gap turned out to be posting errors.</p>
+    <div class="kpis">
+      <div class="kpi"><strong>3.35 → 1.33</strong><span>expense gap in points, before and after removing posting errors</span></div>
+      <div class="kpi"><strong>BRL 1.34M</strong><span>absolute difference against the official close (about US$ 250K). The net figure shows only BRL 553K</span></div>
+      <div class="kpi"><strong>26</strong><span>store-month lines that do not match, traced to 4 root causes</span></div>
+      <div class="kpi"><strong>14 of 14</strong><span>planted errors found, confirmed by an automatic validation script</span></div>
+    </div>
+    <div class="gal">
+      <div class="gnav" id="gnav">
+        <button type="button" data-i="0" aria-pressed="true">Store P&amp;L</button>
+        <button type="button" data-i="1" aria-pressed="false">Close Check</button>
+        <button type="button" data-i="2" aria-pressed="false">Investigation</button>
+      </div>
+      <div class="strip" id="strip" tabindex="0" aria-label="Report pages">
+        <figure><a href="assets/01_store_pnl.webp" aria-label="Open full size"><img src="assets/01_store_pnl.webp" width="1800" height="1012" alt="Store P&amp;L page: revenue, margins, expenses by group, operating margin by month and P&amp;L by store"></a><figcaption>Store P&amp;L: result by store and department, with the monthly trend. Click or tap an image to open it full size.</figcaption></figure>
+        <figure><a href="assets/02_close_check.webp" aria-label="Open full size"><img src="assets/02_close_check.webp" width="1800" height="1012" alt="Close Check page: net and absolute difference, lines with error, differences by store, line and month" loading="lazy"></a><figcaption>Close Check: what does not match the official close, where, and why.</figcaption></figure>
+        <figure><a href="assets/03_investigation.webp" aria-label="Open full size"><img src="assets/03_investigation.webp" width="1800" height="1012" alt="Investigation page: expense percentages by system, invoice store and official close for two stores" loading="lazy"></a><figcaption>Investigation: why Cedro spends more than Quaresmeira.</figcaption></figure>
+      </div>
+
+    </div>
+    <div class="cols">
+      <div><h3>SQL checks</h3><p>Seven scripts for SQL Server and PostgreSQL, each opening with the business question: reconciliation, wrong cost center, wrong account, allocation rule, duplicates and the store gap bridge.</p></div>
+      <div><h3>Model and DAX</h3><p>Star schema with four fact tables. An inactive relationship to the invoice store, switched on with <code>USERELATIONSHIP</code>, answers both "where was it posted" and "where does it belong".</p></div>
+      <div><h3>Validation</h3><p>A Python script checks every finding against the list of planted errors and confirms that the corrected ledger equals the official close in every store.</p></div>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://github.com/OliverPimentel/retail-monthly-close-pnl">Code and full write-up on GitHub</a>
+      <a class="btn" href="assets/FreshMart_Monthly_Close.pdf">Report as PDF</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--card)}
+.exp h2,.sk h2,.ct h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:8px}
+.exp .where{color:var(--soft);margin:0 0 26px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.res div{background:var(--bg);border-radius:10px;padding:18px 20px}
+.res strong{display:block;font-size:22px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.res span{color:var(--soft);font-size:15.5px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="where">Grocery retail network, 8 stores, BRL 400M+ (about US$ 75M) annual revenue · 2013 to present · Planning and Operational Intelligence Manager since 2026</p>
+    <div class="res">
+      <div><strong>BRL 230K (US$ 43K) in purchase errors found</strong><span>Scanned 8,360 supplier product links against invoice XML and sale prices; found 60 unit conversion errors and fixed 172 links in bulk.</span></div>
+      <div><strong>4 hours to 20 minutes</strong><span>Replaced paper purchasing at the wholesale market with a digital ordering flow used by all 8 stores, freeing about 48 office hours a month.</span></div>
+      <div><strong>40+ hours saved a month</strong><span>Built an internal sales analytics web platform (SQL, Node.js): 10 users, about 560 accesses a month.</span></div>
+      <div><strong>569 tax corrections</strong><span>Audited tax data for 1,499 product and store lines and delivered the corrections with the root cause of each error.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
+.sk h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.sk p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:860px){.sk .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sk .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sk" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div><h3>Data</h3><p>SQL Server, PostgreSQL, data modeling, ETL, ERP data</p></div>
+      <div><h3>Reporting</h3><p>Power BI (DAX, Power Query, modeling), Excel, Looker Studio</p></div>
+      <div><h3>Finance</h3><p>Monthly close, store P&amp;L, chart of accounts, pricing and margin, tax data</p></div>
+      <div><h3>Automation</h3><p>Python (pandas), Node.js, AI-assisted development. Microsoft PL-300 exam in January 2027</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--band);color:#fff}
+.ct p{color:#c9d4e2;max-width:40em;margin:0 0 22px}
+.ct .cta .btn{color:#fff}
+.ct .cta .btn.solid{color:#1F3A5F}
+.ct .mail{color:#c9d4e2;margin-top:16px;font-size:15px}
+.foot{color:#9fb0c3;font-size:13.5px;margin-top:40px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+</style>
+<section class="band ct" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I am looking for senior roles in business intelligence, analytics or finance operations, remote from Brazil.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://www.linkedin.com/in/oliverpimentel">Message me on LinkedIn</a>
+      <a class="btn" href="mailto:oliverpimentel@live.com">Email</a>
+      <a class="btn" href="https://github.com/OliverPimentel">GitHub</a>
+    </div>
+    <p class="mail">oliverpimentel@live.com</p>
+    <p class="foot">The case study uses synthetic data. No company data is published on this site.</p>
+  </div>
+</section>
+
+<script>
+{
+  const steps=[
+    {l:'Gap in the system',s:0,e:3.35,c:'sys',v:'3.35'},
+    {l:'Wrong allocation %',s:2.40,e:3.35,c:'err',v:'−0.95'},
+    {l:'Other stores’ invoices',s:1.64,e:2.40,c:'err',v:'−0.76'},
+    {l:'Duplicate posting',s:1.33,e:1.64,c:'err',v:'−0.31'},
+    {l:'Real gap: rent',s:0.03,e:1.33,c:'real',v:'1.30'},
+    {l:'Real gap: other',s:0,e:0.03,c:'real',v:'0.03'},
+    {l:'Official close gap',s:0,e:1.33,c:'off',v:'1.33',t:1}
+  ];
+  const max=3.35;
+  const el=document.getElementById('bridge');
+  el.innerHTML=steps.map(x=>`<div class="row${x.t?' total':''}"><span class="lab">${x.l}</span><span class="track"><span class="bar ${x.c}" style="left:${(x.s/max*100).toFixed(2)}%;width:${Math.max((x.e-x.s)/max*100,0.8).toFixed(2)}%"></span></span><span class="v">${x.v}</span></div>`).join('');
+
+  const strip=document.getElementById('strip');
+  const btns=[...document.querySelectorAll('#gnav button')];
+  const go=i=>{const f=strip.children[i];if(f)strip.scrollTo({left:f.offsetLeft-strip.offsetLeft,behavior:'smooth'})};
+  btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+  const cur=()=>Math.round(strip.scrollLeft/Math.max(strip.clientWidth,1));
+  strip.addEventListener('scroll',()=>{const i=cur();btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'))},{passive:true});
+  strip.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'){ev.preventDefault();go(Math.min(cur()+1,2))}if(ev.key==='ArrowLeft'){ev.preventDefault();go(Math.max(cur()-1,0))}});
+}
+</script>
+</body>
+</html>
